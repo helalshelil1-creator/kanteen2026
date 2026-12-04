@@ -1633,7 +1633,7 @@ window.addEventListener('hashchange', route);
 function ktBackBtn(label){ return '<button class="kt-back" onclick="history.back()"><svg data-lucide="arrow-right"></svg> ' + (label || t('action_back')) + '</button>'; }
 function productImageHTML(p){
   var em = '<div class="k-prod-emoji" style="position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(145deg,#26324a,#141b2b);text-align:center;padding:10px"><span style="font-size:60px;line-height:1" aria-hidden="true">' + (p.emoji || '🛒') + '</span><span style="font-size:13px;font-weight:700;color:rgba(255,255,255,.75)">' + esc(productName(p)) + '</span></div>';
-  if(p.image) return '<img src="' + esc(p.image) + '" alt="' + esc(productName(p)) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' + em.replace('style="position:absolute;', 'style="display:none;position:absolute;');
+  if(p.image) return '<img src="' + esc(p.image) + '" alt="' + esc(productName(p)) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' + em.replace('inset:0;display:grid;', 'inset:0;display:none;');
   return em;
 }
 function productCard(p){
