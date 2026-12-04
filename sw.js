@@ -1,10 +1,10 @@
 /* ═══════════════════════════════════════════════════════════
    🍊 Kanteen — Service Worker (PWA)
    ═══════════════════════════════════════════════════════════ */
-const CACHE_NAME = 'kanteen-v2.0.8';
+const CACHE_NAME = 'kanteen-v2.0.9';
 const CACHE_URLS = [
   '/', '/index.html', '/admin.html', '/merchant.html', '/driver.html',
-  '/logo.png', '/manifest.json'
+  '/icon-512.png', '/manifest.json'
 ];
 
 self.addEventListener('install', function(event){
@@ -66,7 +66,7 @@ self.addEventListener('push', function(event){
   var title = data.title || 'كانتِين | Kanteen';
   var options = {
     body: data.body || 'لديك إشعار جديد',
-    icon: '/logo.png', badge: '/logo.png',
+    icon: '/icon-512.png', badge: '/icon-512.png',
     vibrate: [200, 100, 200], dir: 'rtl', lang: 'ar',
     data: { url: data.url || '/' }
   };
