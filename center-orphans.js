@@ -35,3 +35,14 @@
         later();
     }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Start loading lazy images well before they scroll into view (no empty image areas on fast scroll) */
+(function () {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; io.unobserve(e.target); } });
+    }, { rootMargin: '2500px 0px' });
+    function scan() { document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { io.observe(i); }); }
+    if (document.readyState !== 'loading') scan(); else document.addEventListener('DOMContentLoaded', scan);
+    new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+})();
