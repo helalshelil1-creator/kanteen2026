@@ -2400,6 +2400,8 @@ function ktMaybeShowPwaBanner(){
   var b = document.getElementById('kPwaBanner'); if (!b) return;
   ktRenderPwaTexts();
   b.classList.add('show');
+  /* يختفي لوحده بعد 8 ثواني عشان ما يغطيش أزرار الصفحة (من غير تسجيل إغلاق) */
+  setTimeout(function(){ if (b) b.classList.remove('show'); }, 8000);
 }
 function ktInitPWA(){
   if ('serviceWorker' in navigator){
